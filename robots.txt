@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://solsonjafoeke.github.io/i-game-cn-com-cn/sitemap.xml
