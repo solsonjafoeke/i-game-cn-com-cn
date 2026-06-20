@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V体育 · 赛场内外的故事</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #faf6f1;
+            font-family: 'Georgia', 'Times New Roman', '宋体', serif;
+            color: #2e2b27;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #fffcf7;
+            padding: 2.8rem 2.2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        /* 开场短句 — 像扉页 */
+        .opening {
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            font-weight: 400;
+            color: #4d443b;
+            border-left: 4px solid #c7b9a8;
+            padding-left: 1.2rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .opening span {
+            display: block;
+            font-size: 0.85rem;
+            color: #9a8b7e;
+            margin-top: 0.4rem;
+            font-style: normal;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #3f3731;
+            margin: 2rem 0 0.8rem 0;
+            border-bottom: 1px solid #e6dbd0;
+            padding-bottom: 0.4rem;
+        }
+
+        p {
+            margin-bottom: 1.4rem;
+            font-size: 1.02rem;
+        }
+
+        /* 引用块／提示框 */
+        .insight {
+            background: #f3ede7;
+            padding: 1.6rem 2rem;
+            border-radius: 14px;
+            margin: 2rem 0;
+            border-left: 6px solid #b8a494;
+            font-size: 0.98rem;
+        }
+
+        .insight strong {
+            color: #3f332b;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* 特点列表 — 克制叙述 */
+        .virtues {
+            list-style: none;
+            margin: 1.8rem 0 1rem 0;
+        }
+
+        .virtues li {
+            padding: 0.8rem 0 0.8rem 2rem;
+            border-bottom: 1px dashed #e2d6ca;
+            position: relative;
+        }
+
+        .virtues li::before {
+            content: "·";
+            position: absolute;
+            left: 0.4rem;
+            color: #a49280;
+            font-weight: bold;
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .virtues li:last-child {
+            border-bottom: none;
+        }
+
+        .virtues li span {
+            display: inline;
+            color: #7a6a5b;
+            font-weight: 400;
+        }
+
+        a {
+            color: #6f5b4a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #d8c9ba;
+            transition: color 0.2s, text-decoration-color 0.2s;
+        }
+
+        a:hover {
+            color: #3f3025;
+            text-decoration-color: #9b8773;
+        }
+
+        .faq-note {
+            background: #f9f3ec;
+            border-radius: 12px;
+            padding: 1.2rem 1.6rem;
+            margin: 2rem 0 1.2rem 0;
+            font-size: 0.95rem;
+            border: 1px solid #e7ddd2;
+        }
+
+        .faq-note summary {
+            cursor: pointer;
+            font-weight: 500;
+            color: #4e3f34;
+            padding: 0.2rem 0;
+            list-style: none;
+        }
+
+        .faq-note summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-note summary::before {
+            content: "▸ ";
+            color: #b19f8b;
+        }
+
+        .faq-note[open] summary::before {
+            content: "▾ ";
+        }
+
+        .faq-note p {
+            margin: 0.8rem 0 0 0;
+        }
+
+        .closing {
+            margin-top: 2.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e6dbd0;
+            font-size: 0.98rem;
+            color: #5d5247;
+            text-align: right;
+        }
+
+        .closing i {
+            font-style: italic;
+            color: #7d6c5b;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .container {
+                padding: 1.8rem 1.2rem;
+            }
+            .opening {
+                font-size: 1.35rem;
+                padding-left: 0.8rem;
+            }
+            .virtues li {
+                padding-left: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 开场短句 -->
+    <div class="opening">
+        体育是漫长的叙事，比分只是逗号。
+        <span>—— 写在一次寻常的赛事之外</span>
+    </div>
+
+    <!-- 承接段落 -->
+    <p>
+        我们常在比赛结束后才想起去翻看数据，在胜负已定时才回味那些改变节奏的瞬间。但体育真正的质地，往往藏在赛前漫长的准备、替补席上的目光、以及观众席里那一声没有转播的叹息里。<a href="https://cn-sports-v.com">V体育</a> 所关注的，不只是一串串结果，更是这些结果背后的呼吸与停顿。没有宏大的开场白，只有对赛场内外细微之处的耐心注视。
+    </p>
+
+    <p>
+        从联赛的战术板到青训营的泥土，从老将的最后一舞到新秀的第一次失误——每一项运动都携带着属于它自己的语境。我们试着从这些语境中提取一些真实片段，不渲染，不拔高，只是让它们自己说话。
+    </p>
+
+    <!-- 特点列表（非口号式，更像侧面速写） -->
+    <h2>几个侧面</h2>
+    <ul class="virtues">
+        <li><span>视角 · </span>不追逐二十四小时滚动资讯，但会在赛后的寂静里复盘关键回合的细节。</li>
+        <li><span>内容 · </span>人物特写、战术笔记、场地故事——每篇都像一次简短的对谈。</li>
+        <li><span>语气 · </span>尽量温和，尽量避免结论，留出让你自己判断的空间。</li>
+        <li><span>范围 · </span>足球、篮球、网球、格斗……不设边界，只看故事是否值得讲述。</li>
+    </ul>
+
+    <!-- 引用块 / 提示框 — 更像笔记 -->
+    <div class="insight">
+        <strong>一个观察</strong>
+        很多球迷说现在的比赛节奏太快，快到没时间品味。但也许慢下来看一次回放，或者读一篇不赶时间的赛前分析，反而能找回最初喜欢体育的那种状态。<a href="https://cn-sports-v.com">V体育</a> 试着提供这样一种“慢阅读”的可能。
+    </div>
+
+    <!-- 一个具体的场景段落（替代“场景”章节） -->
+    <h2>某个下午，某块场地</h2>
+    <p>
+        去年秋天，在南方一座小城的体育场边，一个少年对着围墙反复练习传球。周围没有观众，只有几个遛弯的老人偶尔停下看几眼。他的球鞋已经磨损得很厉害，但他每次触球的神情，和职业球员在决赛前热身时并无二致。那个画面让我想了很多——体育最大的公平，也许就在于它允许任何人在某一刻完全沉浸，无关身份与回报。
+    </p>
+    <p>
+        后来我把这件事写进了一篇短笔记，发在了平台上。没有多少人评论，但有几个陌生人点了收藏。我想，他们大概也见过类似的画面。
+    </p>
+
+    <!-- FAQ 摘要 — 轻量、不喧宾夺主 -->
+    <details class="faq-note">
+        <summary>偶尔被问起的事</summary>
+        <p>
+            <strong>为什么叫 V ？</strong> 没有特别复杂的含义，可以是 vantage（优势）、vivid（鲜活），也可以是罗马数字五——代表五种基础运动，或者五个你想起体育的时刻。解释权留给每个读者。
+        </p>
+        <p>
+            <strong>更新频率？</strong> 不固定。碰到值得写的比赛或人物就写，没有合适的选题时宁愿空着。内容比更新次数重要。
+        </p>
+    </details>
+
+    <!-- 温和结尾 -->
+    <div class="closing">
+        <i>体育是很多人的共同记忆，也是很多人的私藏时刻。</i><br>
+        愿这里的一两段文字，能在你关注赛事之余，提供一点安静的参照。
+    </div>
+
+</div>
+
+</body>
+</html>
