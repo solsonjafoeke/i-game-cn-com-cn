@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JRS直播 · 赛事伴随者</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f2f2;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.7;
+            color: #2d2d2d;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 860px;
+            width: 100%;
+        }
+
+        /* hero 横幅卡片 */
+        .hero {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2.8rem 2.5rem 2.5rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            border: 1px solid #eaeaea;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 550;
+            letter-spacing: -0.02em;
+            color: #1e1e1e;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero .sub {
+            font-size: 1.05rem;
+            color: #6b6b6b;
+            border-top: 1px solid #e2e2e2;
+            padding-top: 1rem;
+            margin-top: 0.8rem;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .sub a {
+            color: #2b6f9b;
+            text-decoration: none;
+            border-bottom: 1px dotted #b0cbd9;
+            font-weight: 500;
+        }
+
+        .hero .sub a:hover {
+            border-bottom: 1px solid #2b6f9b;
+        }
+
+        /* 背景说明卡片 */
+        .context-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 2.2rem 2.4rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e8e8e8;
+        }
+
+        .context-card h2 {
+            font-size: 1.3rem;
+            font-weight: 540;
+            color: #2c2c2c;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #819db3;
+            padding-left: 1rem;
+        }
+
+        .context-card p {
+            margin-bottom: 1rem;
+            color: #3f3f3f;
+        }
+
+        .context-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .context-card .highlight {
+            background: #f8fafb;
+            padding: 0.6rem 1rem;
+            border-radius: 14px;
+            border-left: 3px solid #95b5c9;
+        }
+
+        .context-card a {
+            color: #2e6180;
+            text-decoration: none;
+            border-bottom: 1px solid #cddbe5;
+        }
+
+        .context-card a:hover {
+            border-bottom: 1px solid #2e6180;
+        }
+
+        /* 三段介绍：自然承接卡片 */
+        .three-stories {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .story-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 2.2rem;
+            border: 1px solid #e5e5e5;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+            transition: box-shadow 0.15s;
+        }
+
+        .story-card:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+        }
+
+        .story-card h3 {
+            font-size: 1.2rem;
+            font-weight: 520;
+            color: #1f3b48;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .story-card h3 .badge {
+            background: #eef2f5;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            color: #3b5b6b;
+            letter-spacing: 0.02em;
+        }
+
+        .story-card p {
+            color: #3b3b3b;
+            margin-bottom: 0.4rem;
+        }
+
+        .story-card .inline-link {
+            color: #2b6f9b;
+            text-decoration: none;
+            border-bottom: 1px solid #d0dde7;
+        }
+
+        .story-card .inline-link:hover {
+            border-bottom: 1px solid #2b6f9b;
+        }
+
+        /* 页尾访问提示 */
+        .footer-note {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2.5rem;
+            border: 1px solid #e2e2e2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-note p {
+            font-size: 1rem;
+            color: #4a4a4a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-note .ref-link {
+            font-weight: 500;
+            color: #1a4a63;
+            text-decoration: none;
+            border-bottom: 1px solid #bccfd9;
+        }
+
+        .footer-note .ref-link:hover {
+            border-bottom: 1px solid #1a4a63;
+        }
+
+        .footer-meta {
+            font-size: 0.82rem;
+            color: #7f7f7f;
+            text-align: center;
+            margin-top: 0.8rem;
+            letter-spacing: 0.01em;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .hero {
+                padding: 2rem 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .context-card {
+                padding: 1.6rem 1.2rem;
+            }
+            .story-card {
+                padding: 1.4rem 1.2rem;
+            }
+            .footer-note {
+                padding: 1.6rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 首页横幅 hero -->
+    <div class="hero">
+        <h1>赛事之间的共鸣</h1>
+        <div class="sub">
+            每次回到这里，熟悉与新鲜并存。<br>
+            无论是午后的联赛还是深夜的焦点战，<br>
+            <a href="https://cn-wap-jrs.com">JRS直播</a> 让关注变得简单。
+        </div>
+    </div>
+
+    <!-- 背景说明：再次访问的缘由 -->
+    <div class="context-card">
+        <h2>为什么一再回到同一个页面？</h2>
+        <p>习惯往往从一次偶然的搜索开始。某天你打开 <a href="https://cn-wap-jrs.com">JRS直播</a>，正好赶上开赛前的一分钟，于是那场比赛就成了你收藏夹里的第一个书签。此后，每当要确认赛程、切换线路或者只是看一眼即时比分，你都会自然地输入那个已经记住的域名。</p>
+        <p>重复访问不是因为缺少选择，而是因为熟悉的界面减少了决策成本。在赛事密集的日子，一个稳定的入口比花哨的功能更让人安心。收藏它，其实是收藏了一种随时可以回到比赛中的从容。</p>
+    </div>
+
+    <!-- 三段自然介绍：收藏 · 关注 · 持续 -->
+    <div class="three-stories">
+
+        <div class="story-card">
+            <h3>收藏 ⋮ 一个动作，一种惯性 <span class="badge">习惯</span></h3>
+            <p>把链接放入浏览器的书签栏只需要两秒，但之后每一次点开它，都节省了搜索赛程和反复输入的时间。很多用户会同时收藏两到三个备用入口，而 <a href="https://cn-wap-jrs.com" class="inline-link">JRS直播</a> 往往排在第一位，因为它的页面加载直接、频道分类清晰，不需要在多个标签页之间来回切换。</p>
+            <p>一个好的收藏夹不是堆满链接，而是留下那些值得反复打开的资源。赛事直播尤其如此——当你想看球时，最怕的不是没有信号，而是忘了在哪里找到信号。</p>
+        </div>
+
+        <div class="story-card">
+            <h3>关注 ⋮ 不止于比赛本身 <span class="badge">延伸</span></h3>
+            <p>连续关注一段时间后，你会发现这个平台其实包含了比“直播”更丰富的信息：赛前名单、实时统计、不同解说源的切换，以及赛后片段。很多用户习惯在赛前十分钟打开 <a href="https://cn-wap-jrs.com" class="inline-link">JRS直播</a>，先看看双方的首发阵容，再决定切换到哪一路信号。</p>
+            <p>持续关注的人往往对赛事节奏有更细致的感知。他们知道哪些场次会有多路信号，也清楚什么时候容易遇到流量高峰。关注本身是一种积累，了解平台的特性就像了解一支球队的战术一样，能让观赛体验更流畅。</p>
+        </div>
+
+        <div class="story-card">
+            <h3>持续 ⋮ 信号之外的默契 <span class="badge">日常</span></h3>
+            <p>周而复始的联赛周期里，一个可靠的直播地址就像老朋友一样。不需要每次重新搜索，不需要忍受满屏的广告干扰，直接进入频道页，选一场正在进行的比赛，这就是很多观赛者追求的“无摩擦体验”。</p>
+            <p>从收藏到关注再到持续使用，这中间没有刻意的理由，只是因为它恰好匹配了你的需求。直播链接会更新，但入口始终在那里。当你再次需要时，<a href="https://cn-wap-jrs.com" class="inline-link">JRS直播</a> 就在书签栏的第二行。</p>
+        </div>
+
+    </div>
+
+    <!-- 页尾访问提示 -->
+    <div class="footer-note">
+        <p>如果你已经熟悉了这里，不妨把它留在视野范围内。<br>
+        下一次开赛前，你依然会自然地打开 <a href="https://cn-wap-jrs.com" class="ref-link">JRS直播</a>，<br>
+        就像翻开一本杂志的同一页，熟悉，但每次都有新的内容。</p>
+        <div class="footer-meta">—— 赛事伴随，无需多言 ——</div>
+    </div>
+
+</div>
+</body>
+</html>
